@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moda Livre — Itajubá</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="description" content="Moda Livre — moda feminina multimarcas em Itajubá/MG desde 2014. Do básico ao casual. Enviamos para todo o Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: maison de moda — calma, editorial, segura; poucas palavras, muito respiro.
+IDEA: a vitrine e o lookbook de uma casa de moda (Celine/Chanel/Ralph Lauren) aplicados a uma loja de rua.
+PICTURE: as campanhas da própria loja em tela cheia; as fotos do provador viram a vitrine da coleção.
+COLOUR and TYPE: marfim dominante, preto profundo de apoio, nude/bege como acento; Bodoni Moda + Jost.
+LAYOUT: hero dividido em duas fotos, seções em bandas largas, grade de produto 4/2 colunas, rodapé completo.
+*/
+:root{color-scheme:light;--bg:#f6f2ec;--paper:#fbf9f5;--ink:#141110;--soft:#5e554d;--mute:#8d8278;--nude:#d9c4ae;--sand:#ebe1d5;--line:rgba(20,17,16,.14);--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,.61,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,18px)}
+.cap{font:400 11.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
+h2.title{font:400 clamp(34px,4.6vw,60px)/1.04 var(--serif);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2.title em{font-style:italic}
+.link{display:inline-flex;align-items:center;gap:.7em;padding:6px 0;border-bottom:1px solid currentColor;font:400 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:gap .4s var(--ease),opacity .3s}
+.link:hover{gap:1.2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.8em;min-height:52px;padding:0 34px;background:var(--ink);color:var(--paper);font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--ink);transition:background .35s,color .35s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.light:hover{background:transparent;color:var(--paper)}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px}
+
+/* barra de aviso + cabeçalho */
+.notice{background:var(--ink);color:#efe7dd;text-align:center;padding:9px 16px;font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;position:relative;z-index:31}
+.notice a{border-bottom:1px solid rgba(239,231,221,.45)}
+header{position:fixed;left:0;right:0;top:34px;z-index:30;transition:background .5s var(--ease),top .4s var(--ease),box-shadow .5s;color:var(--paper)}
+header.solid{top:0;background:rgba(246,242,236,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+.hbar nav{display:flex;gap:34px}
+.hbar nav a,.hright a{font:400 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;position:relative;padding:8px 0}
+.hbar nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:currentColor;transition:right .45s var(--ease)}
+.hbar nav a:hover::after{right:0}
+.logo{display:block;height:54px;position:relative;width:72px}
+.logo img{height:54px;width:auto;position:absolute;inset:0;margin:auto;transition:opacity .45s}
+.logo .dk{opacity:0}
+header.solid .logo .dk{opacity:1}header.solid .logo .lt{opacity:0}
+.hright{display:flex;justify-content:flex-end;align-items:center;gap:26px}
+.menu-btn{display:none;width:44px;height:44px;position:relative}
+.menu-btn span{position:absolute;left:11px;right:11px;height:1px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
+.menu-btn span:first-child{top:18px}.menu-btn span:last-child{top:25px}
+body.open .menu-btn span:first-child{top:22px;transform:rotate(45deg)}
+body.open .menu-btn span:last-child{top:22px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:29;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:100px max(6vw,24px) 40px;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease);visibility:hidden}
+body.open .drawer{clip-path:inset(0);visibility:visible}
+body.open header{color:var(--ink);background:transparent;box-shadow:none}
+body.open header .logo .dk{opacity:1}body.open header .logo .lt{opacity:0}
+.drawer a.big{font:400 clamp(36px,9vw,56px)/1.25 var(--serif)}
+.drawer .cap{margin-top:30px;color:var(--mute)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1100px;display:grid;grid-template-columns:1fr 1fr;color:var(--paper);overflow:hidden;background:#2a2420}
+.hero figure{margin:0;position:relative;overflow:hidden}
+.hero figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.6s var(--ease)}
+body.ready .hero figure img{transform:scale(1)}
+.hero figure:first-child img{object-position:50% 30%}
+.hero figure:nth-of-type(2) img{object-position:50% 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,12,.38) 0%,rgba(18,14,12,0) 26%,rgba(18,14,12,0) 48%,rgba(18,14,12,.62) 100%);pointer-events:none}
+.hero-txt{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,90px);z-index:2;text-align:center;padding:0 20px}
+.hero-txt .cap{opacity:.9}
+.hero-txt h1{font:400 clamp(44px,7.4vw,112px)/.98 var(--serif);margin:18px 0 30px;letter-spacing:-.015em}
+.hero-txt h1 em{font-style:italic}
+.hero .line>span.hero-cta,.hero-cta{display:flex;justify-content:center;gap:34px;flex-wrap:wrap}
+.hero .line{overflow:hidden;display:block}
+.hero .line>span{display:block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+body.ready .hero .line>span{transform:none}
+.hero .l2>span{transition-delay:.12s}.hero .l3>span{transition-delay:.24s}.hero .l4>span{transition-delay:.4s}
+
+/* reveal (repete ao subir e descer) */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.mask{clip-path:inset(12% 0 12% 0);transition:clip-path 1.4s var(--ease)}
+.mask img{transform:scale(1.15);transition:transform 1.8s var(--ease)}
+.mask.in{clip-path:inset(0)}.mask.in img{transform:scale(1)}
+
+/* a casa */
+.casa{padding:clamp(90px,12vw,170px) 0}
+.casa-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.casa-txt .cap{color:var(--mute)}
+.casa-txt h2{margin:22px 0 30px}
+.casa-txt p{max-width:470px;color:var(--soft);font-size:17px;margin:0 0 18px}
+.facts{display:flex;gap:clamp(24px,4vw,54px);margin:44px 0 40px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.facts b{display:block;font:400 26px/1.1 var(--serif);margin-bottom:6px}
+.facts span{font-size:13px;color:var(--mute);letter-spacing:.04em}
+.casa-img{position:relative;padding:0 0 90px 0}
+.casa-img .a{aspect-ratio:3/4;width:82%;margin-left:auto;overflow:hidden}
+.casa-img .b{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:3/4;overflow:hidden;border:10px solid var(--bg)}
+.casa-img img{width:100%;height:100%;object-fit:cover}
+.casa-img .tag{position:absolute;right:0;bottom:44px;font:italic 400 15px/1.3 var(--serif);color:var(--soft);text-align:right}
+
+/* coleção */
+.colecao{background:var(--paper);padding:clamp(80px,10vw,140px) 0}
+.col-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.col-head .cap{color:var(--mute);display:block;margin-bottom:18px}
+.col-head p{margin:0;max-width:380px;color:var(--soft)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:40px}
+.filters button{min-height:40px;padding:0 18px;font:400 11.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);border:1px solid transparent;border-radius:40px;transition:color .3s,border-color .3s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 22px}
+.card{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.card.in{opacity:1;transform:none}
+.card .ph{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--sand)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .7s var(--ease)}
+.card .ph img.alt{opacity:0}
+.card:hover .ph img{transform:scale(1.045)}
+.card:hover .ph img.alt{opacity:1}
+.card .ph .ask{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(251,249,245,.94);color:var(--ink);min-height:44px;display:flex;align-items:center;justify-content:center;font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transform:translateY(130%);transition:transform .55s var(--ease)}
+.card:hover .ph .ask,.card .ph .ask:focus-visible{transform:none}
+.card h3{font:400 17px/1.3 var(--serif);margin:16px 0 4px}
+.card .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.card .meta a{color:var(--ink);border-bottom:1px solid var(--line);white-space:nowrap}
+.more{text-align:center;margin-top:60px}
+.note{text-align:center;color:var(--mute);font-size:13px;margin-top:22px}
+
+/* lookbook */
+.look{padding:clamp(80px,10vw,140px) 0 clamp(70px,9vw,120px);overflow:hidden}
+.look-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.look-head .cap{color:var(--mute);display:block;margin-bottom:18px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
+.arrows button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;--px:max(max(4vw,18px),calc((100vw - 1320px)/2 + 57px));padding:0 var(--px) 6px;scrollbar-width:none;scroll-padding:0 var(--px)}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 auto;width:clamp(260px,30vw,430px);margin:0;scroll-snap-align:start}
+.strip figure:nth-child(3n+1){width:clamp(280px,40vw,600px)}
+.strip .im{height:clamp(380px,62vh,640px);overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.strip figure:hover img{transform:scale(1.04)}
+.strip figcaption{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--mute)}
+.strip figcaption i{font:italic 400 16px/1.3 var(--serif);color:var(--ink)}
+
+/* faixa editorial */
+.band-ed{position:relative;height:min(92vh,880px);min-height:520px;overflow:hidden;color:var(--paper);display:flex;align-items:center}
+.band-ed img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 18%;will-change:transform}
+.band-ed::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,12,.6),rgba(18,14,12,.12) 62%);z-index:1}
+.band-ed .wrap{position:relative;z-index:2;width:100%}
+.band-ed h2{font:400 clamp(40px,6vw,88px)/1 var(--serif);margin:20px 0 34px;max-width:11ch}
+.band-ed h2 em{font-style:italic}
+.band-ed p{max-width:400px;margin:0 0 36px;opacity:.88;font-size:17px}
+
+/* como comprar */
+.comprar{padding:clamp(90px,11vw,160px) 0;text-align:center}
+.comprar .cap{color:var(--mute)}
+.comprar h2{margin:20px auto 70px;max-width:16ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:left;border-top:1px solid var(--line)}
+.steps div{padding:40px clamp(18px,3vw,44px) 10px 0}
+.steps div+div{padding-left:clamp(18px,3vw,44px);border-left:1px solid var(--line)}
+.steps i{font:italic 400 15px/1 var(--serif);color:var(--mute)}
+.steps h3{font:400 28px/1.15 var(--serif);margin:16px 0 12px}
+.steps p{margin:0;color:var(--soft)}
+.comprar .btn{margin-top:70px}
+
+/* visite */
+.visite{background:var(--ink);color:#efe7dd;padding:clamp(80px,10vw,140px) 0}
+.vis-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,100px);align-items:stretch}
+.vis-grid .cap{color:#a99c8f}
+.vis-grid h2{margin:20px 0 36px;color:#f6f0e8}
+.addr{font:400 24px/1.35 var(--serif);margin:0 0 34px;color:#f6f0e8}
+.hours{width:100%;border-collapse:collapse;margin-bottom:40px;max-width:420px}
+.hours td{padding:11px 0;border-bottom:1px solid rgba(239,231,221,.14);font-size:15px}
+.hours td:last-child{text-align:right;white-space:nowrap;color:#f6f0e8}
+.hours tr.today td{color:var(--nude)}
+.vis-cta{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.vis-cta .link{color:#f6f0e8}
+.map{position:relative;min-height:480px;overflow:hidden;background:#221d1a}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05) brightness(.92)}
+.map-art{position:absolute;inset:0;display:block}
+.map-art img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:.55}
+.map-art .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--ink);padding:18px 26px;text-align:center;min-width:240px}
+.map-art .pin b{display:block;font:400 21px/1.2 var(--serif);margin-bottom:6px}
+.map-art .pin span{font-size:13px;color:var(--soft)}
+
+/* contato */
+.contato{padding:clamp(90px,11vw,160px) 0 clamp(70px,8vw,110px)}
+.contato .cap{color:var(--mute)}
+.ct-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:60px}
+.ct-head h2{font-size:clamp(56px,9vw,132px);margin-top:16px;letter-spacing:-.02em}
+.ct-head p{color:var(--soft);max-width:420px;margin:0 0 10px auto;font-size:17px}
+.ct-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.ct-grid a,.ct-grid div{display:block;padding:34px 30px 34px 0;transition:background .4s}
+.ct-grid>*+*{padding-left:30px!important;border-left:1px solid var(--line)}
+.ct-grid .cap{display:block;margin-bottom:14px}
+.ct-grid b{display:block;font:400 clamp(21px,2.2vw,28px)/1.25 var(--serif)}
+.ct-grid small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
+.ct-grid a:hover b{font-style:italic}
+.review{margin-top:70px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:40px clamp(24px,4vw,56px);background:var(--sand)}
+.review h3{font:400 clamp(26px,3vw,38px)/1.15 var(--serif);margin:0}
+.review h3 em{font-style:italic}
+.review p{margin:8px 0 0;color:var(--soft)}
+.stars{display:flex;gap:6px;margin-bottom:14px}
+.stars svg{width:15px;height:15px}
+
+/* rodapé */
+footer{background:var(--paper);border-top:1px solid var(--line);padding:70px 0 30px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.ft img{height:76px;width:auto;margin-bottom:22px}
+.ft p{margin:0;color:var(--soft);font-size:14px;max-width:300px}
+.ft h4{font:400 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:6px 0 20px;color:var(--mute)}
+.ft ul{list-style:none;margin:0;padding:0;font-size:14px}
+.ft li{margin-bottom:10px}
+.ft li a:hover{border-bottom:1px solid currentColor}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);letter-spacing:.04em}
+
+/* whatsapp flutuante */
+.wa{position:fixed;right:22px;bottom:22px;z-index:25;width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;box-shadow:0 10px 30px rgba(20,17,16,.25),0 0 0 1px rgba(246,242,236,.28);transform:scale(0);transition:transform .5s var(--ease)}
+.wa.show{transform:scale(1)}
+.wa svg{width:26px;height:26px}
+
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+.intro.out{opacity:0;visibility:hidden}
+.intro .stage{position:relative;width:min(76vw,340px);aspect-ratio:370/276}
+.intro .lay{position:absolute;left:0;width:100%;height:auto}
+.intro .moda{top:0;clip-path:inset(0 100% 0 0);filter:blur(3px);transition:clip-path 1.3s cubic-bezier(.6,.05,.3,1),filter 1.3s}
+.intro .livre{top:56.16%;clip-path:inset(0 100% 0 0);filter:blur(3px);transition:clip-path 1.5s cubic-bezier(.55,.1,.35,1),filter 1.5s}
+.intro .full{top:0;opacity:0;transition:opacity .25s}
+.intro .draw .moda,.intro .draw2 .livre{clip-path:inset(0 0 0 0);filter:none}
+.intro .words{position:absolute;inset:0;transition:opacity .8s var(--ease),filter .8s,transform .8s var(--ease)}
+.intro .words.gone{opacity:0;filter:blur(6px);transform:scale(.97)}
+.intro .bf{position:absolute;left:30.81%;top:51.09%;width:15.14%;opacity:0;will-change:transform}
+.intro .bf .wing{display:block;width:100%;transform-origin:80% 90%;perspective:260px}
+.intro .bf img{width:100%;display:block;transform-origin:80% 90%;transform:perspective(260px) rotateY(0deg)}
+.intro .bf.fast img{animation:flap .13s cubic-bezier(.45,0,.55,1) infinite alternate}
+.intro .bf.slow img{animation:flap .32s cubic-bezier(.45,0,.55,1) infinite alternate}
+.intro .bf.settle img{animation:flap .42s cubic-bezier(.45,0,.55,1) 4 alternate}
+@keyframes flap{0%{transform:perspective(260px) rotateY(0deg) scaleY(1)}100%{transform:perspective(260px) rotateY(72deg) scaleY(.94)}}
+.intro .shadow{position:absolute;left:8%;right:8%;top:88%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(42,28,22,.28),rgba(42,28,22,0));filter:blur(3px);opacity:0;will-change:transform,opacity}
+.intro .fem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;font:300 clamp(22px,3.4vw,38px)/1 var(--sans);color:#2a1c16;pointer-events:none}
+.intro .fem span{margin:0 .26em}.intro .fem span.sp{width:.5em}
+.intro .fem span{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(4px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s}
+.intro .fem.on span{opacity:1;transform:none;filter:none}
+.intro .skip{position:absolute;bottom:26px;right:28px;font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#9a8f86;padding:12px 6px}
+
+/* responsivo */
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+ .hbar nav,.hright .hl{display:none}.menu-btn{display:block}
+ .hbar{grid-template-columns:44px 1fr 44px;height:68px}.logo{margin:0 auto}
+ .casa-grid,.vis-grid,.ct-head{grid-template-columns:1fr}
+ .ct-head p{margin:0}
+ .steps{grid-template-columns:1fr}.steps div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
+ .ct-grid{grid-template-columns:1fr}.ct-grid>*+*{padding-left:0!important;border-left:0;border-top:1px solid var(--line)}
+ .map{min-height:380px}
+}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr}.hero figure:nth-of-type(2){display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 12px}
+ .card h3{font-size:15px}.card .meta{flex-direction:column;gap:4px}
+ .card .ph .ask{display:none}
+ .notice{font-size:10px;letter-spacing:.16em}.notice .nm{display:none}
+ header{top:31px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filters button{flex:none}
+ .hero-txt h1{margin:14px 0 24px}
+ .casa-img{padding-bottom:70px}
+ .ft{grid-template-columns:1fr}
+ .wa{width:54px;height:54px;right:16px;bottom:16px}
+}
+</style>
+</head>
+<body>
+
+
+<div class="intro" id="intro" aria-hidden="true">
+ <div class="stage" id="stage">
+  <div class="words" id="words">
+   <img class="lay moda" src="img/logo-moda.png" alt="">
+   <img class="lay livre" src="img/logo-livre.png" alt="">
+   <img class="lay full" id="full" src="img/logo-dark.png" alt="">
+  </div>
+  <div class="bf" id="bf"><div class="shadow" id="sh"></div><img src="img/borboleta.png" alt=""></div>
+ </div>
+ <div class="fem" id="fem"></div>
+ <button class="skip" id="skip">Pular intro</button>
+</div>
+
+<div class="notice">Enviamos para todo o Brasil<span class="nm"> · <a href="https://wa.me/5535997051192" target="_blank" rel="noopener">atendimento pelo WhatsApp</a></span></div>
+
+<header id="hdr">
+ <div class="wrap hbar">
+  <nav aria-label="Principal">
+   <a href="#colecao">Coleção</a>
+   <a href="#casa">A Loja</a>
+   <a href="#lookbook">Lookbook</a>
+   <a href="#visite">Visite</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  <a href="#topo" class="logo" aria-label="Moda Livre — início">
+   <img class="lt" src="img/logo-light.png" alt="Moda Livre">
+   <img class="dk" src="img/logo-dark.png" alt="" aria-hidden="true">
+  </a>
+  <div class="hright">
+   <a class="hl" href="#contato">Contato</a>
+   <a class="hl" href="https://wa.me/5535997051192" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+ </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+ <a class="big" href="#colecao">Coleção</a>
+ <a class="big" href="#casa">A Loja</a>
+ <a class="big" href="#lookbook">Lookbook</a>
+ <a class="big" href="#comprar">Como comprar</a>
+ <a class="big" href="#visite">Visite</a>
+ <a class="big" href="#contato">Contato</a>
+ <span class="cap">Rua Miguel Braga, 521 · Itajubá/MG</span>
+</div>
+
+<main id="topo">
+
+<section class="hero" aria-label="Início">
+ <figure><img src="img/ed-cetim-couro.jpg" alt="Camisa de cetim bege com saia de couro preta"></figure>
+ <figure><img src="img/ed-renda-marinho.jpg" alt="Blusa branca com renda e saia evasê marinho"></figure>
+ <div class="hero-txt">
+  <span class="cap line l1"><span>Moda feminina multimarcas · Itajubá, desde 2014</span></span>
+  <h1><span class="line l2"><span>Do básico</span></span><span class="line l3"><span>ao <em>casual</em></span></span></h1>
+  <div class="line l4"><span class="hero-cta">
+   <a class="link" href="#colecao">Ver a coleção</a>
+   <a class="link" href="https://wa.me/5535997051192" target="_blank" rel="noopener">Falar com a loja</a>
+  </span></div>
+ </div>
+</section>
+
+<section class="casa" id="casa">
+ <div class="wrap casa-grid">
+  <div class="casa-txt">
+   <span class="cap rv">Conheça a loja</span>
+   <h2 class="title rv d1">Peças escolhidas uma a uma, <em>para o seu dia a dia.</em></h2>
+   <p class="rv d2">A Moda Livre é uma loja multimarcas de moda feminina em Itajubá, no sul de Minas, aberta desde 2014 e conduzida por Rosana.</p>
+   <p class="rv d2">Do básico que resolve a semana às peças para ocasiões especiais: alfaiataria, jeans, tricôs, vestidos e saias, com atendimento próximo na loja e pelo WhatsApp.</p>
+   <div class="facts rv d3">
+    <div><b>2014</b><span>Desde</span></div>
+    <div><b>Multimarcas</b><span>Curadoria feminina</span></div>
+    <div><b>Brasil</b><span>Enviamos para todo o país</span></div>
+   </div>
+   <a class="link rv d3" href="#visite">Planeje sua visita</a>
+  </div>
+  <div class="casa-img">
+   <div class="a mask"><img src="img/vitrine-poa.jpg" alt="Vitrine da Moda Livre com vestido e blusa de poá" loading="lazy"></div>
+   <div class="b mask"><img src="img/vitrine-linho.jpg" alt="Vitrine com colete e bermuda de linho" loading="lazy"></div>
+   <span class="tag rv">A vitrine da<br>Rua Miguel Braga</span>
+  </div>
+ </div>
+</section>
+
+<section class="colecao" id="colecao">
+ <div class="wrap">
+  <div class="col-head">
+   <div>
+    <span class="cap rv">Explore a coleção</span>
+    <h2 class="title rv d1">Novidades <em>na loja</em></h2>
+   </div>
+   <p class="rv d2">Viu algo que gostou? Toque na peça e chame a loja no WhatsApp para consultar tamanhos, cores e disponibilidade.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filtrar por categoria" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn" id="moreBtn">Ver mais peças</button></div>
+  <p class="note">Peças sujeitas à disponibilidade em estoque. Novidades toda semana no Instagram <a href="https://www.instagram.com/modalivreitajuba/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">@modalivreitajuba</a>.</p>
+ </div>
+</section>
+
+<section class="band-ed" aria-label="Destaque">
+ <img src="img/ed-xadrez-vinho.jpg" alt="Camisa branca e saia midi xadrez vinho" loading="lazy" id="parallax">
+ <div class="wrap">
+  <span class="cap rv">Clássicos da estação</span>
+  <h2 class="rv d1">Camisa branca, <em>saia midi</em> e nada mais.</h2>
+  <p class="rv d2">Combinações atemporais que vão do trabalho ao fim de semana — e que a gente ajuda você a montar.</p>
+  <a class="btn light rv d3" href="https://wa.me/5535997051192?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Moda%20Livre%20e%20gostaria%20de%20ajuda%20para%20montar%20um%20look." target="_blank" rel="noopener">Montar meu look</a>
+ </div>
+</section>
+
+<section class="look" id="lookbook">
+ <div class="wrap look-head">
+  <div>
+   <span class="cap rv">Lookbook</span>
+   <h2 class="title rv d1">Inspirações <em>da casa</em></h2>
+  </div>
+  <div class="arrows rv d2">
+   <button id="prev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button id="next" aria-label="Próximo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+ </div>
+ <div class="strip" id="strip" tabindex="0" aria-label="Galeria do lookbook"></div>
+</section>
+
+<section class="comprar" id="comprar">
+ <div class="wrap">
+  <span class="cap rv">Como comprar</span>
+  <h2 class="title rv d1">Simples como <em>conversar com a loja</em></h2>
+  <div class="steps">
+   <div class="rv"><i>Primeiro</i><h3>Escolha</h3><p>Navegue pela coleção e separe as peças que combinam com você.</p></div>
+   <div class="rv d1"><i>Depois</i><h3>Converse</h3><p>Chame a loja no WhatsApp para consultar tamanhos, cores e disponibilidade.</p></div>
+   <div class="rv d2"><i>Por fim</i><h3>Retire ou receba</h3><p>Busque na loja em Itajubá ou receba em casa — enviamos para todo o Brasil.</p></div>
+  </div>
+  <a class="btn rv" href="https://wa.me/5535997051192?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Moda%20Livre." target="_blank" rel="noopener">Falar no WhatsApp</a>
+ </div>
+</section>
+
+<section class="visite" id="visite">
+ <div class="wrap vis-grid">
+  <div>
+   <span class="cap rv">Localização</span>
+   <h2 class="title rv d1">Planeje <em>sua visita</em></h2>
+   <p class="addr rv d2">Rua Miguel Braga, 521<br>Boa Vista · Itajubá/MG</p>
+   <table class="hours rv d2" aria-label="Horário de funcionamento">
+    <tbody id="hours"></tbody>
+   </table>
+   <div class="vis-cta rv d3">
+    <a class="btn light" href="https://maps.app.goo.gl/bB1Za6iVWsACoSFg7" target="_blank" rel="noopener">Como chegar</a>
+    <a class="link" href="https://wa.me/5535997051192" target="_blank" rel="noopener">Avisar que estou indo</a>
+   </div>
+  </div>
+  <div class="map mask" id="map">
+   <a class="map-art" href="https://maps.app.goo.gl/bB1Za6iVWsACoSFg7" target="_blank" rel="noopener" aria-label="Abrir a Moda Livre no Google Maps">
+    <img src="img/vitrine-jeans.jpg" alt="" loading="lazy">
+    <span class="pin"><b>Moda Livre</b><span>Abrir no Google Maps ↗</span></span>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="contato" id="contato">
+ <div class="wrap">
+  <div class="ct-head">
+   <div><span class="cap rv">Fale com a gente</span><h2 class="title rv d1">Contato</h2></div>
+   <p class="rv d2">Atendimento pelo WhatsApp e no Instagram. Mande a foto da peça que você viu e a gente responde com tamanhos e cores disponíveis.</p>
+  </div>
+  <div class="ct-grid rv">
+   <a href="https://wa.me/5535997051192" target="_blank" rel="noopener"><span class="cap">WhatsApp</span><b>(35) 99705-1192</b><small>Toque para conversar</small></a>
+   <a href="https://www.instagram.com/modalivreitajuba/" target="_blank" rel="noopener"><span class="cap">Instagram</span><b>@modalivreitajuba</b><small>Novidades e looks da semana</small></a>
+   <a href="https://maps.app.goo.gl/bB1Za6iVWsACoSFg7" target="_blank" rel="noopener"><span class="cap">Endereço</span><b>Rua Miguel Braga, 521</b><small>Boa Vista · Itajubá/MG</small></a>
+  </div>
+  <div class="review rv">
+   <div>
+    <div class="stars" aria-hidden="true"></div>
+    <h3>Avalie-nos no <em>Google Maps!</em></h3>
+    <p>Sua opinião ajuda outras clientes a conhecerem a Moda Livre.</p>
+   </div>
+   <a class="btn" href="https://maps.app.goo.gl/bB1Za6iVWsACoSFg7" target="_blank" rel="noopener">Deixar minha avaliação</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div><img src="img/logo-dark.png" alt="Moda Livre"><p>Moda feminina multimarcas em Itajubá/MG desde 2014. Do básico ao casual. Enviamos para todo o Brasil.</p></div>
+   <div><h4>Navegue</h4><ul><li><a href="#colecao">Coleção</a></li><li><a href="#casa">A Loja</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#comprar">Como comprar</a></li></ul></div>
+   <div><h4>Atendimento</h4><ul><li><a href="https://wa.me/5535997051192" target="_blank" rel="noopener">WhatsApp (35) 99705-1192</a></li><li><a href="https://www.instagram.com/modalivreitajuba/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#contato">Contato</a></li></ul></div>
+   <div><h4>Loja</h4><ul><li>Rua Miguel Braga, 521</li><li>Boa Vista · Itajubá/MG</li><li>Seg a sex · 9h às 18h30</li><li>Sábado · 9h às 13h</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Moda Livre · Itajubá/MG</span><span>Site desenvolvido por NH Digital</span></div>
+ </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/5535997051192?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Moda%20Livre." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+ <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+</a>
+
+<script>
+{
+const WA='5535997051192';
+const P=[
+ {n:'Top Corselet Noir',c:'blusas',i:'top-preto-flare',a:'top-preto-close'},
+ {n:'Vestido Longo Laise Noir',c:'vestidos',i:'vestido-preto-laise'},
+ {n:'Conjunto Alfaiataria Menta',c:'conjuntos',i:'conjunto-menta'},
+ {n:'Camisa Poá Rosé',c:'blusas',i:'camisa-rosa-poa'},
+ {n:'Saia Midi Cacau',c:'saias',i:'ombro-offwhite-saia-marrom'},
+ {n:'Vestido Longo Jeans',c:'vestidos',i:'vestido-jeans'},
+ {n:'Tricô Esmeralda com Botões',c:'inverno',i:'trico-verde-saia-couro'},
+ {n:'Calça Couro Caramelo',c:'calcas',i:'blusa-laco-calca-caramelo'},
+ {n:'Vestido Tubinho Manteiga',c:'vestidos',i:'vestido-manteiga'},
+ {n:'Blusa Transpassada Céu',c:'blusas',i:'blusa-azul-transpassada'},
+ {n:'Conjunto Poá Noir',c:'conjuntos',i:'conjunto-poa-preto'},
+ {n:'Saia Pregas Mostarda',c:'saias',i:'blusa-azul-saia-mostarda'},
+ {n:'Blusa Drapeada Marinho',c:'blusas',i:'drapeada-marinho'},
+ {n:'Vestido Longo Sálvia',c:'vestidos',i:'vestido-verde'},
+ {n:'Pantalona Jeans Cintura Alta',c:'calcas',i:'regata-nude-pantalona'},
+ {n:'Conjunto Jeans Laço',c:'conjuntos',i:'conjunto-jeans-laco'},
+ {n:'Tricô Ameixa Bufante',c:'inverno',i:'trico-vinho-xadrez'},
+ {n:'Blusa Tule Zebra',c:'blusas',i:'tule-zebra'},
+ {n:'Corselet Jeans com Zíper',c:'conjuntos',i:'corselet-jeans'},
+ {n:'Vestido Longo Mescla',c:'vestidos',i:'vestido-mescla'},
+ {n:'Calça Barrel Off-White',c:'calcas',i:'blusa-azul-calca-off'},
+ {n:'Blusa Bordada Marfim',c:'blusas',i:'bordada-saia-marinho'},
+ {n:'Suéter Esmeralda com Gola',c:'inverno',i:'sueter-verde'},
+ {n:'Blusa Ombro Único Cacau',c:'blusas',i:'blusa-marrom-ombro'},
+ {n:'Conjunto Marinho Essencial',c:'conjuntos',i:'conjunto-marinho'},
+ {n:'Regata Poá Assimétrica',c:'blusas',i:'regata-poa-azul'},
+ {n:'Colete Tricô Tranças',c:'inverno',i:'colete-trico-branco'},
+ {n:'Blusa Segunda Pele Onça',c:'blusas',i:'blusa-onca'},
+ {n:'Blusa Tricô Rosé Vazada',c:'blusas',i:'trico-rosa-saia-preta'},
+ {n:'Saia Midi Xadrez Vinho',c:'saias',i:'ed-xadrez-vinho'},
+ {n:'Saia Pregas Noir',c:'saias',i:'ed-poa-bege'}
+];
+const CAT={todos:'Todos',vestidos:'Vestidos',blusas:'Blusas',saias:'Saias',calcas:'Calças & Jeans',conjuntos:'Conjuntos',inverno:'Tricôs & Inverno'};
+const LBL={vestidos:'Vestido',blusas:'Blusa',saias:'Saia',calcas:'Calça',conjuntos:'Conjunto',inverno:'Tricô'};
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const msg=n=>`https://wa.me/${WA}?text=${encodeURIComponent(`Olá! Vi no site da Moda Livre a peça "${n}" e gostaria de saber tamanhos e disponibilidade.`)}`;
+let cat='todos',limit=12;
+const grid=document.getElementById('grid'),moreBtn=document.getElementById('moreBtn'),filters=document.getElementById('filters');
+filters.innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k==='todos'}">${v}</button>`).join('');
+let cardIO;
+function render(){
+ const list=P.filter(p=>cat==='todos'||p.c===cat);
+ grid.innerHTML=list.slice(0,limit).map(p=>`<article class="card">
+  <a class="ph" href="${msg(p.n)}" target="_blank" rel="noopener" aria-label="Consultar ${esc(p.n)} no WhatsApp">
+   <img src="img/${p.i}.jpg" alt="${esc(p.n)}" loading="lazy" style="object-position:50% 68%">
+   ${p.a?`<img class="alt" src="img/${p.a}.jpg" alt="" loading="lazy" style="object-position:50% 55%">`:''}
+   <span class="ask">Consultar disponibilidade</span>
+  </a>
+  <h3>${esc(p.n)}</h3>
+  <div class="meta"><span>${LBL[p.c]}</span><a href="${msg(p.n)}" target="_blank" rel="noopener">Consultar →</a></div>
+ </article>`).join('');
+ moreBtn.parentElement.style.display=list.length>limit?'':'none';
+ grid.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%4)*.08+'s';cardIO.observe(c)});
+}
+cardIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'0px 0px -6% 0px'});
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;limit=12;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+moreBtn.addEventListener('click',()=>{limit+=8;render()});
+render();
+
+/* lookbook */
+const L=[['ed-cetim-couro','Cetim & couro','Inverno'],['ed-poa-bege','Poá areia','Clássicos'],['top-preto-close','Corselet noir','Noite'],['ed-renda-marinho','Renda & marinho','Verão'],['vitrine-jeans','Vitrine jeans','Na loja'],['ed-xadrez-vinho','Xadrez vinho','Clássicos'],['conjunto-menta','Menta','Alfaiataria'],['vitrine-poa','Vitrine poá','Na loja']];
+const strip=document.getElementById('strip');
+strip.innerHTML=L.map(([i,t,s])=>`<figure><div class="im"><img src="img/${i}.jpg" alt="${t}" loading="lazy"></div><figcaption><i>${t}</i><span>${s}</span></figcaption></figure>`).join('');
+const step=d=>strip.scrollBy({left:d*strip.clientWidth*.6,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* horários */
+const H=[['Segunda-feira','9h – 18h30',1],['Terça-feira','9h – 18h30',2],['Quarta-feira','9h – 18h30',3],['Quinta-feira','9h – 18h30',4],['Sexta-feira','9h – 18h30',5],['Sábado','9h – 13h',6],['Domingo','Fechado',0]];
+const today=new Date().getDay();
+document.getElementById('hours').innerHTML=H.map(([d,h,n])=>`<tr class="${n===today?'today':''}"><td>${d}${n===today?' · hoje':''}</td><td>${h}</td></tr>`).join('');
+
+/* estrelas */
+document.querySelector('.stars').innerHTML=Array(5).fill('<svg viewBox="0 0 24 24" fill="#141110"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>').join('');
+
+/* mapa real quando hospedado (o visualizador do Claude bloqueia iframes externos) */
+const hn=location.hostname;
+if(hn&&!/claude|anthropic/.test(hn)){
+ const f=document.createElement('iframe');
+ f.src='https://www.google.com/maps?q=-22.4244329,-45.4623032&z=17&output=embed';
+ f.title='Mapa da Moda Livre';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
+ document.getElementById('map').appendChild(f);
+}
+
+/* reveal que repete ao subir e descer */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+document.querySelectorAll('.rv,.mask').forEach(el=>io.observe(el));
+
+/* cabeçalho, botão flutuante, parallax */
+const hdr=document.getElementById('hdr'),wa=document.getElementById('wa'),px=document.getElementById('parallax');
+let tick=false;
+function onScroll(){
+ const y=scrollY;
+ hdr.classList.toggle('solid',y>40);
+ wa.classList.toggle('show',y>innerHeight*.6);
+ const r=px.parentElement.getBoundingClientRect();
+ if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;px.style.transform=`translate3d(0,${p*-60}px,0)`}
+ tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+
+/* menu mobile */
+const mb=document.getElementById('menuBtn'),dr=document.getElementById('drawer');
+const setMenu=o=>{document.body.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);dr.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''};
+mb.onclick=()=>setMenu(!document.body.classList.contains('open'));
+dr.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+
+/* intro: fundo branco → logo desenhado → borboleta pousa no L → sai → MODA FEMININA */
+const intro=document.getElementById('intro'),stage=document.getElementById('stage'),words=document.getElementById('words'),full=document.getElementById('full'),bf=document.getElementById('bf'),fem=document.getElementById('fem');
+fem.innerHTML=[...'MODA FEMININA'].map((c,i)=>c===' '?'<span class="sp"></span>':`<span style="transition-delay:${i*.06}s">${c}</span>`).join('');
+document.body.style.overflow='hidden';
+const T=[];const at=(ms,fn)=>T.push(setTimeout(fn,ms));
+let done=false;
+function endIntro(){if(done)return;done=true;T.forEach(clearTimeout);intro.classList.add('out');document.body.style.overflow='';document.body.classList.add('ready');setTimeout(()=>intro.remove(),1000)}
+const vw=()=>innerWidth,vh=()=>innerHeight;
+at(400,()=>stage.classList.add('draw'));
+at(1350,()=>stage.classList.add('draw2'));
+
+/* voo natural: curva de Bézier + oscilação que diminui, desacelera e paira antes de pousar */
+const sh=document.getElementById('sh');
+const setFlap=c=>{bf.classList.remove('fast','slow','settle');if(c)bf.classList.add(c)};
+function flight(P,{dur,wob,inv=false,scale0=1.55}){
+ const N=72,K=[],S=[];let prev=null;
+ const ease=t=>inv?t*t*t:1-Math.pow(1-t,3.2);
+ const bez=(t,k)=>{const u=1-t;return u*u*u*P[0][k]+3*u*u*t*P[1][k]+3*u*t*t*P[2][k]+t*t*t*P[3][k]};
+ for(let i=0;i<=N;i++){
+  const r=i/N,t=ease(r);
+  const fade=inv?t:1-t;
+  let x=bez(t,0),y=bez(t,1)+Math.sin(r*Math.PI*5.5)*wob*fade+Math.sin(r*Math.PI*13)*wob*.25*fade;
+  let ang=0;if(prev){ang=Math.atan2(y-prev[1],x-prev[0])*57.3;ang=Math.max(-22,Math.min(22,((ang+540)%360)-180))}
+  prev=[x,y];
+  const sc=inv?1+(scale0-1)*t:1+(scale0-1)*(1-t);
+  const lift=inv?t:(1-t);
+  K.push({transform:`translate(${x}px,${y}px) rotate(${(ang*.5).toFixed(2)}deg) scale(${sc.toFixed(3)})`,offset:r});
+  S.push({transform:`translateY(${(lift*vh()*.09).toFixed(1)}px) scale(${(1+lift*.9).toFixed(2)})`,opacity:(.25+.75*(1-lift)).toFixed(2),offset:r});
+ }
+ bf.animate(K,{duration:dur,easing:'linear',fill:'forwards'});
+ sh.animate(S,{duration:dur,easing:'linear',fill:'forwards'});
+}
+at(2800,()=>{
+ bf.style.opacity=1;setFlap('fast');
+ const W=vw(),H=vh();
+ flight([[-W*.62,-H*.38],[-W*.28,-H*.52],[-W*.22,H*.10],[0,0]],{dur:2900,wob:H*.045});
+});
+at(2800+2900*.72,()=>setFlap('slow'));
+at(2800+2900*.96,()=>setFlap('settle'));
+at(6400,()=>{setFlap(null);full.style.opacity=1;bf.style.opacity=0});
+at(7000,()=>{
+ full.style.opacity=0;bf.style.opacity=1;setFlap('fast');
+ const W=vw(),H=vh();
+ flight([[0,0],[W*.04,-H*.14],[W*.30,-H*.10],[W*.68,-H*.62]],{dur:1700,wob:H*.03,inv:true,scale0:1.4});
+});
+at(7450,()=>words.classList.add('gone'));
+at(8150,()=>fem.classList.add('on'));
+at(10000,endIntro);
+document.getElementById('skip').onclick=endIntro;
+
+}
+</script>
+</body>
+</html>
